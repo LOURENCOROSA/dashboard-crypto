@@ -1,7 +1,8 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MarketDataService, CryptoData } from '../../core/services/market-data';
 import { MarketChartComponent } from './components/market-chart/market-chart';
+import { Web3Auth } from '../../core/services/web3-auth';
 
 @Component({
   selector: 'app-dashboard',
@@ -9,9 +10,11 @@ import { MarketChartComponent } from './components/market-chart/market-chart';
   imports: [MarketChartComponent, CommonModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class DashboardComponent implements OnInit {
   private marketService = inject(MarketDataService);
+  public web3Auth = inject(Web3Auth);
 
   cryptos = signal<CryptoData[]>([]);
   loading = signal<boolean>(true);
