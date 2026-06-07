@@ -45,4 +45,10 @@ describe('SettingsService', () => {
     service.setCurrency('brl');
     expect(service.currency()).toBe('brl');
   });
+
+  it('should manage active providers list', () => {
+    const list = ['coindesk', 'cointelegraph'];
+    service.setActiveProviders(list);
+    expect(service.activeProviders()).toEqual(list);
+  });
 });

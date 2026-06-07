@@ -34,6 +34,7 @@ export class SettingsService {
   refreshInterval = signal<number>(60); // em segundos
   newsLanguage = signal<AppNewsLanguage>('PT');
   cryptoCompareApiKey = signal<string>('');
+  activeProviders = signal<string[]>(['coindesk', 'cointelegraph', 'decrypt', 'bitcoinist', 'newsbtc', 'cryptopotato']);
 
   constructor() {
     // Carrega do localStorage de forma segura
@@ -70,6 +71,18 @@ export class SettingsService {
     const savedApiKey = getStorageItem('app_cryptocompare_api_key');
     if (savedApiKey !== null) {
       this.cryptoCompareApiKey.set(savedApiKey);
+    }
+
+    const savedProviders = getStorageItem('app_active_providers');
+    if (savedProviders) {
+      try {
+        const parsed = JSON.parse(savedProviders);
+        if (Array.isArray(parsed)) {
+          this.activeProviders.set(parsed);
+        }
+      } catch (e) {
+        // ignore
+      }
     }
 
     // Efeito para salvar e aplicar a classe do tema no document.documentElement
@@ -110,6 +123,12 @@ export class SettingsService {
       const activeKey = this.cryptoCompareApiKey();
       setStorageItem('app_cryptocompare_api_key', activeKey);
     });
+
+    // Efeito para salvar os provedores de notícias ativos
+    effect(() => {
+      const activeList = this.activeProviders();
+      setStorageItem('app_active_providers', JSON.stringify(activeList));
+    });
   }
 
   setTheme(newTheme: AppTheme) {
@@ -130,5 +149,9 @@ export class SettingsService {
 
   setApiKey(key: string) {
     this.cryptoCompareApiKey.set(key);
+  }
+
+  setActiveProviders(providers: string[]) {
+    this.activeProviders.set(providers);
   }
 }

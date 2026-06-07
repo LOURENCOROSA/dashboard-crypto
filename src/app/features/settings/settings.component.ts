@@ -32,4 +32,15 @@ export class SettingsComponent {
     const value = (event.target as HTMLInputElement).value;
     this.settings.setApiKey(value);
   }
+
+  toggleProviderSetting(provider: string) {
+    const list = this.settings.activeProviders();
+    let updated: string[];
+    if (list.includes(provider)) {
+      updated = list.filter(p => p !== provider);
+    } else {
+      updated = [...list, provider];
+    }
+    this.settings.setActiveProviders(updated);
+  }
 }
