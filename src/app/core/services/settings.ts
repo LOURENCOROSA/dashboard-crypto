@@ -2,6 +2,7 @@ import { Injectable, signal, effect } from '@angular/core';
 
 export type AppTheme = 'light' | 'dark';
 export type AppCurrency = 'usd' | 'eur' | 'brl';
+export type AppNewsLanguage = 'PT' | 'EN' | 'ES';
 
 function getStorageItem(key: string): string | null {
   try {
@@ -31,6 +32,8 @@ export class SettingsService {
   theme = signal<AppTheme>('light');
   currency = signal<AppCurrency>('usd');
   refreshInterval = signal<number>(60); // em segundos
+  newsLanguage = signal<AppNewsLanguage>('PT');
+  cryptoCompareApiKey = signal<string>('');
 
   constructor() {
     // Carrega do localStorage de forma segura
@@ -59,6 +62,16 @@ export class SettingsService {
       }
     }
 
+    const savedNewsLanguage = getStorageItem('app_news_language') as AppNewsLanguage;
+    if (savedNewsLanguage === 'PT' || savedNewsLanguage === 'EN' || savedNewsLanguage === 'ES') {
+      this.newsLanguage.set(savedNewsLanguage);
+    }
+
+    const savedApiKey = getStorageItem('app_cryptocompare_api_key');
+    if (savedApiKey !== null) {
+      this.cryptoCompareApiKey.set(savedApiKey);
+    }
+
     // Efeito para salvar e aplicar a classe do tema no document.documentElement
     effect(() => {
       const activeTheme = this.theme();
@@ -85,6 +98,18 @@ export class SettingsService {
       const activeInterval = this.refreshInterval();
       setStorageItem('app_refresh_interval', activeInterval.toString());
     });
+
+    // Efeito para salvar o idioma das notícias
+    effect(() => {
+      const activeLang = this.newsLanguage();
+      setStorageItem('app_news_language', activeLang);
+    });
+
+    // Efeito para salvar a chave de API
+    effect(() => {
+      const activeKey = this.cryptoCompareApiKey();
+      setStorageItem('app_cryptocompare_api_key', activeKey);
+    });
   }
 
   setTheme(newTheme: AppTheme) {
@@ -97,5 +122,13 @@ export class SettingsService {
 
   setRefreshInterval(seconds: number) {
     this.refreshInterval.set(seconds);
+  }
+
+  setNewsLanguage(lang: AppNewsLanguage) {
+    this.newsLanguage.set(lang);
+  }
+
+  setApiKey(key: string) {
+    this.cryptoCompareApiKey.set(key);
   }
 }

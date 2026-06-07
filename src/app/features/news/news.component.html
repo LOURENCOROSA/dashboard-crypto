@@ -1,0 +1,68 @@
+<div class="news-container">
+  <header class="news-header">
+    <div class="header-main">
+      <h1>Notícias do Mercado Crypto</h1>
+      <p class="subtitle">Acompanhe os fatos e análises mais recentes do mercado financeiro e blockchain.</p>
+    </div>
+
+    <!-- Idioma Quick Selector -->
+    <div class="lang-selector-bar">
+      <button 
+        class="lang-pill" 
+        [class.active]="settings.newsLanguage() === 'PT'"
+        (click)="changeLanguage('PT')">
+        Português
+      </button>
+      <button 
+        class="lang-pill" 
+        [class.active]="settings.newsLanguage() === 'EN'"
+        (click)="changeLanguage('EN')">
+        English
+      </button>
+      <button 
+        class="lang-pill" 
+        [class.active]="settings.newsLanguage() === 'ES'"
+        (click)="changeLanguage('ES')">
+        Español
+      </button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="spinner-wrapper">
+      <div class="spinner">Buscando últimas notícias...</div>
+    </div>
+  } @else {
+    <div class="news-grid">
+      @for (art of articles(); track art.id) {
+        <article class="news-card">
+          @if (art.imageurl) {
+            <div class="card-image-wrapper">
+              <img [src]="art.imageurl" [alt]="art.title" loading="lazy" class="card-image" />
+            </div>
+          }
+          
+          <div class="card-content">
+            <div class="card-metadata">
+              <span class="source-tag">{{ art.source }}</span>
+              <span class="date-tag">{{ formatDate(art.published_on) }}</span>
+            </div>
+            
+            <h2 class="card-title">{{ art.title }}</h2>
+            <p class="card-body">{{ art.body }}</p>
+            
+            <a [href]="art.url" target="_blank" rel="noopener noreferrer" class="read-more-btn">
+              Ler Artigo Completo
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </article>
+      } @empty {
+        <div class="no-news">Nenhuma notícia encontrada para este idioma no momento.</div>
+      }
+    </div>
+  }
+</div>

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SettingsService, AppTheme, AppCurrency } from '../../core/services/settings';
+import { SettingsService, AppTheme, AppCurrency, AppNewsLanguage } from '../../core/services/settings';
 
 @Component({
   selector: 'app-settings',
@@ -22,5 +22,14 @@ export class SettingsComponent {
 
   changeRefreshInterval(seconds: number) {
     this.settings.setRefreshInterval(seconds);
+  }
+
+  changeNewsLanguage(lang: AppNewsLanguage) {
+    this.settings.setNewsLanguage(lang);
+  }
+
+  updateApiKey(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+    this.settings.setApiKey(value);
   }
 }

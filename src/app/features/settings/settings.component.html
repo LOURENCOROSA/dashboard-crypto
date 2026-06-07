@@ -101,5 +101,61 @@
         </button>
       </div>
     </div>
+
+    <!-- Card 4: Idioma das Notícias -->
+    <div class="settings-card">
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </div>
+      <h2>Idioma das Notícias</h2>
+      <p class="card-description">Selecione o idioma padrão para as últimas notícias.</p>
+      
+      <div class="options-group">
+        <button 
+          class="option-btn" 
+          [class.active]="settings.newsLanguage() === 'PT'"
+          (click)="changeNewsLanguage('PT')">
+          <span class="dot"></span>
+          Português
+        </button>
+        <button 
+          class="option-btn" 
+          [class.active]="settings.newsLanguage() === 'EN'"
+          (click)="changeNewsLanguage('EN')">
+          <span class="dot"></span>
+          English
+        </button>
+        <button 
+          class="option-btn" 
+          [class.active]="settings.newsLanguage() === 'ES'"
+          (click)="changeNewsLanguage('ES')">
+          <span class="dot"></span>
+          Español
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 5: Chave de API (Opcional) -->
+    <div class="settings-card">
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2>Chave do CryptoCompare</h2>
+      <p class="card-description">Insira sua chave de API pessoal (opcional, evita rate limits).</p>
+      
+      <div class="api-key-input-wrapper">
+        <input 
+          type="password" 
+          placeholder="Insira sua chave de API..."
+          [value]="settings.cryptoCompareApiKey()" 
+          (input)="updateApiKey($event)"
+          class="api-key-input" />
+      </div>
+    </div>
   </div>
 </div>
