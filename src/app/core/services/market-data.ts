@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { SettingsService } from './settings';
 
 export interface CryptoData {
   id: string;
@@ -16,9 +17,11 @@ export interface CryptoData {
 })
 export class MarketDataService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false';
+  private settings = inject(SettingsService);
 
   getTopCryptos(): Observable<CryptoData[]> {
-    return this.http.get<CryptoData[]>(this.apiUrl);
+    const cur = this.settings.currency();
+    const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cur}&order=market_cap_desc&per_page=10&page=1&sparkline=false`;
+    return this.http.get<CryptoData[]>(url);
   }
 }

@@ -1,0 +1,105 @@
+<div class="settings-container">
+  <header class="settings-header">
+    <h1>Configurações da Plataforma</h1>
+    <p class="subtitle">Personalize a exibição do mercado, tema visual e intervalo de atualização dos dados.</p>
+  </header>
+
+  <div class="settings-grid">
+    <!-- Card 1: Tema -->
+    <div class="settings-card">
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </div>
+      <h2>Tema de Aparência</h2>
+      <p class="card-description">Escolha o estilo visual para a interface.</p>
+      
+      <div class="options-group">
+        <button 
+          class="option-btn" 
+          [class.active]="settings.theme() === 'light'"
+          (click)="changeTheme('light')">
+          <span class="dot"></span>
+          Claro (Parchment)
+        </button>
+        <button 
+          class="option-btn" 
+          [class.active]="settings.theme() === 'dark'"
+          (click)="changeTheme('dark')">
+          <span class="dot"></span>
+          Escuro (Slate)
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 2: Moeda Base -->
+    <div class="settings-card">
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+      </div>
+      <h2>Moeda de Exibição</h2>
+      <p class="card-description">Altere a moeda padrão para cotações e saldos.</p>
+      
+      <div class="options-group">
+        <button 
+          class="option-btn" 
+          [class.active]="settings.currency() === 'usd'"
+          (click)="changeCurrency('usd')">
+          <span class="symbol">U$</span>
+          USD (Dólar)
+        </button>
+        <button 
+          class="option-btn" 
+          [class.active]="settings.currency() === 'eur'"
+          (click)="changeCurrency('eur')">
+          <span class="symbol">€</span>
+          EUR (Euro)
+        </button>
+        <button 
+          class="option-btn" 
+          [class.active]="settings.currency() === 'brl'"
+          (click)="changeCurrency('brl')">
+          <span class="symbol">R$</span>
+          BRL (Real)
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 3: Intervalo de Atualização -->
+    <div class="settings-card">
+      <div class="card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </div>
+      <h2>Frequência de Atualização</h2>
+      <p class="card-description">Defina o intervalo de busca dos dados de mercado.</p>
+      
+      <div class="options-group">
+        <button 
+          class="option-btn" 
+          [class.active]="settings.refreshInterval() === 30"
+          (click)="changeRefreshInterval(30)">
+          30 seg.
+        </button>
+        <button 
+          class="option-btn" 
+          [class.active]="settings.refreshInterval() === 60"
+          (click)="changeRefreshInterval(60)">
+          1 min (Padrão)
+        </button>
+        <button 
+          class="option-btn" 
+          [class.active]="settings.refreshInterval() === 300"
+          (click)="changeRefreshInterval(300)">
+          5 min
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -6,8 +6,6 @@
             <div class="search-bar">
                 <input type="text" placeholder="Buscar moeda (ex: Bitcoin)..." (input)="updateSearch($event)" />
             </div>
-
-            <w3m-button></w3m-button>
         </div>
     </header>
 
@@ -22,12 +20,65 @@
         }
         
         <div class="grid-cards-wrapper">
+            @if (web3Auth.isAuthenticated()) {
+            <div class="profile-card">
+                <div class="profile-header">
+                    @if (web3Auth.ensAvatar()) {
+                        <img [src]="web3Auth.ensAvatar()!" class="profile-avatar" alt="ENS Avatar" />
+                    } @else {
+                        <div class="profile-avatar-placeholder">
+                            {{ (web3Auth.ensName() || web3Auth.walletAddress())?.slice(2, 4) | uppercase }}
+                        </div>
+                    }
+                    <div class="profile-info">
+                        <h2>{{ web3Auth.ensName() || web3Auth.resumeWallet() }}</h2>
+                        <span class="profile-address" [title]="web3Auth.walletAddress()!">
+                            {{ web3Auth.resumeWallet() }}
+                        </span>
+                    </div>
+                    <div class="network-badge-wrapper">
+                        <span class="network-badge">
+                            <span class="network-dot"></span>
+                            {{ web3Auth.networkName() }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="profile-balances">
+                    <h3>Saldos Multichain (Consolidado)</h3>
+                    <div class="balances-grid">
+                        @for (bal of web3Auth.balancesList(); track bal.symbol) {
+                            <div class="balance-row" [class.has-balance]="bal.rawAmount > 0">
+                                <span class="asset-info">
+                                    <span class="symbol">{{ bal.symbol }}</span>
+                                    <span class="name">{{ bal.name }}</span>
+                                </span>
+                                <span class="asset-amount">{{ bal.amount }}</span>
+                            </div>
+                        } @empty {
+                            <div class="loading-balances">Carregando saldos da blockchain...</div>
+                        }
+                    </div>
+                </div>
+
+                 @if (web3Auth.ownedAssets().length > 0) {
+                    <div class="portfolio-alert success">
+                        Exibindo apenas criptos da sua carteira ({{ web3Auth.ownedAssets().length }} ativas)
+                    </div>
+                } @else if (web3Auth.balancesList().length > 0) {
+                    <div class="portfolio-alert info">
+                        Sem saldo nessas moedas na carteira. Exibindo todas as moedas.
+                    </div>
+                }
+            </div>
+            }
+
             <div class="grid-cards">
                 @for (moeda of filteredCryptos(); track moeda.id) {
                 <div class="card">
                     <img [src]="moeda.image" [alt]="moeda.name" width="32">
                     <h3>{{ moeda.name }} ({{ moeda.symbol | uppercase }})</h3>
-                    <p class="price">U$ {{ moeda.current_price | number:'1.2-2' }}</p>
+                    <p class="price">{{ getCurrencySymbol() }} {{ moeda.current_price | number:'1.2-2' }}</p>
                     <p [class]="moeda.price_change_percentage_24h >= 0 ? 'up' : 'down'">
                         {{ moeda.price_change_percentage_24h | number:'1.2-2' }}%
                     </p>
