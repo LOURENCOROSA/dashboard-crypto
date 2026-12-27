@@ -21,7 +21,7 @@ export class MarketDataService {
 
   getTopCryptos(): Observable<CryptoData[]> {
     const cur = this.settings.currency();
-    const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cur}&order=market_cap_desc&per_page=10&page=1&sparkline=false`;
+    const url = `/api/market?vs_currency=${cur}`;
     return this.http.get<CryptoData[]>(url);
   }
 }

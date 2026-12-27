@@ -1,59 +1,55 @@
-# DashboardCrypto
+# Dashboard Crypto Web3
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.0.
+Painel financeiro e de acompanhamento de ativos digitais construído com **Angular 22**, **Server-Side Rendering (SSR)** em Express 5 e autenticação **Web3** multi-carteira.
 
-## Development server
+## Principais recursos
 
-To start a local development server, run:
+- **Conexão Web3 multi-carteira:** suporte a MetaMask, WalletConnect e Reown AppKit sobre Wagmi e Viem (`ethereum`, Polygon, Arbitrum).
+- **Visualização de mercado:** gráficos financeiros com **ApexCharts** (`ng-apexcharts`) e **Chart.js**.
+- **Notícias e configurações:** feed de notícias de cripto com fallback local e suporte opcional a chave da API CryptoCompare salva localmente no navegador.
+- **SSR nativo:** renderização no servidor servida por Express 5.
 
-```bash
-ng serve
+## Estrutura do projeto
+
+```text
+src/
+├── app/
+│   ├── core/services/      # market-data, news, settings, web3-auth (+ specs)
+│   └── features/
+│       ├── dashboard/      # painel principal e gráficos
+│       ├── news/           # feed de notícias
+│       └── settings/       # preferências e API key opcional
+├── app.routes.ts
+└── server.ts               # servidor SSR Express 5
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tecnologias
 
-## Code scaffolding
+- Angular 22 & Angular SSR
+- TypeScript & RxJS
+- Wagmi, Viem, Reown AppKit, WalletConnect, MetaMask SDK
+- ApexCharts & Chart.js
+- Express 5
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Como executar localmente
 
 ```bash
-ng generate --help
+# Instalar dependências
+npm install
+
+# Rodar em modo de desenvolvimento
+npm start
+
+# Build de produção (browser + server)
+npm run build
+
+# Servir versão SSR compilada
+npm run serve:ssr:dashboard-crypto
+
+# Rodar testes unitários
+npm test
 ```
 
-## Building
+## Licença / Status
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Projeto de estudo e portfólio desenvolvido por Lourenço Scopel Rosa (`@LOURENCOROSA`).

@@ -12,17 +12,97 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+// Simple in-memory cache definitions
+interface CacheEntry<T> {
+  data: T;
+  expiry: number;
+}
+
+const newsCache = new Map<string, CacheEntry<any>>();
+const marketCache = new Map<string, CacheEntry<any>>();
+
+const NEWS_CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+const MARKET_CACHE_DURATION = 30 * 1000; // 30 seconds
+
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * API endpoints to proxy requests, avoid CORS issues, and prevent API rate-limiting.
  */
+app.get('/api/news', async (req, res) => {
+  try {
+    const lang = (req.query['lang'] as string) || 'PT';
+    const apiKey = req.query['api_key'] as string;
+    
+    const cacheKey = `${lang}_${apiKey || ''}`;
+    const now = Date.now();
+    const cached = newsCache.get(cacheKey);
+
+    if (cached && cached.expiry > now) {
+      res.json(cached.data);
+      return;
+    }
+
+    let url = `https://min-api.cryptocompare.com/data/v2/news/?lang=${lang}`;
+    if (apiKey) {
+      url += `&api_key=${apiKey}`;
+    }
+
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`CryptoCompare API error: ${response.statusText}`);
+    }
+    const data = await response.json();
+    
+    // Only cache if it is a successful news response
+    if (data && data.Response !== 'Error') {
+      newsCache.set(cacheKey, {
+        data,
+        expiry: now + NEWS_CACHE_DURATION
+      });
+    }
+
+    res.json(data);
+  } catch (error: any) {
+    console.error('Error fetching news:', error);
+    res.status(500).json({ error: error.message || 'Internal Server Error' });
+  }
+});
+
+app.get('/api/market', async (req, res) => {
+  try {
+    const vsCurrency = (req.query['vs_currency'] as string) || 'usd';
+    const cacheKey = vsCurrency;
+    const now = Date.now();
+    const cached = marketCache.get(cacheKey);
+
+    if (cached && cached.expiry > now) {
+      res.json(cached.data);
+      return;
+    }
+
+    const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=${vsCurrency}&order=market_cap_desc&per_page=10&page=1&sparkline=false`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`CoinGecko API error: ${response.statusText}`);
+    }
+    const data = await response.json();
+
+    marketCache.set(cacheKey, {
+      data,
+      expiry: now + MARKET_CACHE_DURATION
+    });
+
+    res.json(data);
+  } catch (error: any) {
+    console.error('Error fetching market data:', error);
+    res.status(500).json({ error: error.message || 'Internal Server Error' });
+  }
+});
+
 
 /**
  * Serve static files from /browser
